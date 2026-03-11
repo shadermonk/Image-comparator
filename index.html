@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Comparator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Image Comparator</h1>
+    <p class="subtitle">Compare local &amp; cloud images — analyse compression, resolution, DPI, metadata &amp; format differences</p>
+  </header>
+
+  <main>
+    <!-- Upload Section -->
+    <section class="upload-section">
+      <div class="upload-card" id="local-card">
+        <h2>Local Image</h2>
+        <div class="drop-zone" id="local-drop">
+          <div class="drop-icon">&#128193;</div>
+          <p>Drag &amp; drop or click to browse</p>
+          <input type="file" id="local-file" accept="image/*" hidden>
+        </div>
+        <div class="preview-container" id="local-preview-container" hidden>
+          <img id="local-preview" alt="Local image preview">
+          <button class="btn-remove" id="local-remove" title="Remove image">&times;</button>
+          <p class="file-name" id="local-filename"></p>
+        </div>
+      </div>
+
+      <div class="upload-card" id="cloud-card">
+        <h2>Cloud Image</h2>
+        <div class="url-input-group">
+          <input type="url" id="cloud-url" placeholder="Paste image URL (https://...)">
+          <button class="btn-fetch" id="cloud-fetch">Fetch</button>
+        </div>
+        <p class="or-divider">— or —</p>
+        <div class="drop-zone" id="cloud-drop">
+          <div class="drop-icon">&#9729;&#65039;</div>
+          <p>Upload cloud-downloaded file</p>
+          <input type="file" id="cloud-file" accept="image/*" hidden>
+        </div>
+        <div class="preview-container" id="cloud-preview-container" hidden>
+          <img id="cloud-preview" alt="Cloud image preview">
+          <button class="btn-remove" id="cloud-remove" title="Remove image">&times;</button>
+          <p class="file-name" id="cloud-filename"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compare Button -->
+    <div class="compare-action">
+      <button class="btn-compare" id="btn-compare" disabled>Compare Images</button>
+    </div>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results-section" hidden>
+      <h2>Comparison Results</h2>
+
+      <!-- Summary Banner -->
+      <div class="summary-banner" id="summary-banner"></div>
+
+      <!-- Metadata Comparison Table -->
+      <div class="comparison-table-wrap">
+        <table class="comparison-table" id="comparison-table">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Local Image</th>
+              <th>Cloud Image</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- EXIF Metadata -->
+      <details class="exif-details" id="exif-details">
+        <summary>Full EXIF / Metadata Comparison</summary>
+        <div class="exif-grid" id="exif-grid"></div>
+      </details>
+
+      <!-- Visual Comparison -->
+      <div class="visual-section">
+        <h3>Visual Comparison</h3>
+        <div class="view-toggle">
+          <button class="btn-view active" data-view="side">Side by Side</button>
+          <button class="btn-view" data-view="diff">Difference Map</button>
+          <button class="btn-view" data-view="slider">Slider</button>
+        </div>
+
+        <div class="visual-canvas-wrap">
+          <!-- Side-by-side -->
+          <div class="view-panel" id="view-side">
+            <div class="side-by-side">
+              <div class="side-img">
+                <span class="label">Local</span>
+                <canvas id="canvas-local"></canvas>
+              </div>
+              <div class="side-img">
+                <span class="label">Cloud</span>
+                <canvas id="canvas-cloud"></canvas>
+              </div>
+            </div>
+          </div>
+          <!-- Diff view -->
+          <div class="view-panel" id="view-diff" hidden>
+            <div class="diff-controls">
+              <label>Sensitivity: <input type="range" id="diff-threshold" min="0" max="100" value="10"></label>
+              <span id="diff-percent"></span>
+            </div>
+            <canvas id="canvas-diff"></canvas>
+          </div>
+          <!-- Slider view -->
+          <div class="view-panel" id="view-slider" hidden>
+            <div class="slider-container" id="slider-container">
+              <canvas id="canvas-slider"></canvas>
+              <div class="slider-line" id="slider-line"></div>
+              <input type="range" id="slider-range" min="0" max="100" value="50" class="slider-input">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Written Summary Report -->
+      <div class="report-card" id="report-card">
+        <h3>Summary Report</h3>
+        <div class="report-body" id="report-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Image Comparator &mdash; All processing happens locally in your browser. No images are uploaded to any server.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
